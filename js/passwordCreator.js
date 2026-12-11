@@ -1,3 +1,10 @@
+const upperCaseCharacters = "ABCDEFGHIJKLMNOPQRSTUVWXYZ";
+const lowerCaseCharacters = "abcdefghijklmnopqrstuvwxyz";
+const numberCharacters = "0123456789";
+const specialCharacters = "!@#$%^&*()-_=+";
+const combinedCharacters = `${upperCaseCharacters}${lowerCaseCharacters}${numberCharacters}${specialCharacters}`;
+const numMaxCharacters = 50;
+const minNumCharacters = 12
 
 function createPasswordWidget(container){
 
@@ -59,21 +66,77 @@ function createPasswordWidget(container){
     container.appendChild(passwordResult);
     container.appendChild(passwordGeneradotexto);
 
+    passwordForm.addEventListener('submit', (e) => {
+        e.preventDefault();
+
+        const chosenLength = Number(numberPasswordLengthInput.value);
+        const finalPassword = generatePassword(chosenLength);
+
+        passwordGeneradotexto.textContent = finalPassword;
+    });
+
+    morePasswordLengthButton.addEventListener('click', () => {
+        const currentLength = Number(numberPasswordLengthInput.value);
+        const newLength = currentLength + 1;
+
+        const safeLength = Math.max(minNumCharacters, Math.min(newLength, numMaxCharacters));
+
+        numberPasswordLengthInput.value = safeLength;
+    });
+
+    lessPasswordLengthButton.addEventListener('click', () => {
+
+        const currentLength = Number(numberPasswordLengthInput.value);
+        const newLength = currentLength - 1;
+
+        const safeLength = Math.max(minNumCharacters, Math.min(newLength, numMaxCharacters));
+
+        numberPasswordLengthInput.value = safeLength;
+
+    })
+
 }
 
+function getRandomCharacter(characterSet) {
+    const characterPosition = Math.floor(Math.random() * characterSet.length);
+    return characterSet[characterPosition];
+}
 
+function generatePassword (passwordLength){
 
+    const password = [];
 
+    const firstChoice = getRandomCharacter(upperCaseCharacters);
+    password.push(firstChoice);
 
+    const secondChoice = getRandomCharacter(lowerCaseCharacters);
+    password.push(secondChoice);
 
+    const thirdChoice = getRandomCharacter(numberCharacters);
+    password.push(thirdChoice);
 
+    const fourthChoice = getRandomCharacter(specialCharacters);
+    password.push(fourthChoice);
 
+    for (let i = 0; i < (passwordLength - 4); i++){
+        const restOfChoices = getRandomCharacter(combinedCharacters);
+        password.push(restOfChoices);
+    }
+    shufflePositions(password)
+    return password.join('');
+}
 
-
-
-
-
-
+function shufflePositions(password){
+    for (let i = (password.length - 1); i > 0; i--){
+        const n = Math.floor(Math.random() * (i + 1));
+        let temp = password[n];
+        password[n] = password[i];
+        password[i] = temp;
+        
+    }
+    return password
+    
+}
 
 export function initPasswordCreator(){
 
