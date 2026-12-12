@@ -35,36 +35,42 @@ function mensajeClock(containerMessage){
 
 }
 
-function createDate(){
-
+function getCurrentDateTexts() {
     const now = new Date();
-    const hours = now.getHours();
-    const minutes = now.getMinutes();
-    const seconds = now.getSeconds();
-    const day = now.getDate();
-    const month = now.getMonth() + 1;
+
+    const hours = addZeroInfrontOf(now.getHours());
+    const minutes = addZeroInfrontOf(now.getMinutes());
+    const seconds = addZeroInfrontOf(now.getSeconds());
+    const day = addZeroInfrontOf(now.getDate());
+    const month = addZeroInfrontOf(now.getMonth() + 1);
     const year = now.getFullYear();
 
-    console.log(now);
-    console.log(hours);
-    console.log(minutes);
-    console.log(seconds);
-    console.log(day);
-    console.log(month);
-    console.log(year);
-
-
+    return {
+        timeText: `${hours}:${minutes}:${seconds}`,
+        dateText: `${day}/${month}/${year}`,
+    };
 }
 
+function addZeroInfrontOf(elementNeedsZero){
+
+    const convertToString = elementNeedsZero.toString();
+    const addZero = convertToString.padStart(2, '0');
+    return addZero
+
+}
 
 export function initClock(){
 
     const container = document.getElementById('clock');
     const containerMessage = document.getElementById('mensajeClock');
-    if (!container && !containerMessage){
+    if (!container){
         return
     }
     createClockWidget(container);
-    mensajeClock(containerMessage);
+
+    if (containerMessage){
+        mensajeClock(containerMessage);
+    }
+
     createDate();
 };
