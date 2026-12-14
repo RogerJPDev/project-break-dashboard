@@ -1,9 +1,4 @@
-/*const hours = getHours();
-const minutes = getMinutes();
-const seconds = getSeconds();
-const day = getDay();
-const month = getMonth();
-const year = getYear();*/
+import { clockMessages } from './data/frasesForClock.js'
 
 
 function createClockWidget(container){
@@ -14,10 +9,12 @@ function createClockWidget(container){
     const watch = document.createElement('time');
     watch.textContent = 'HH:MM:SS';
     watch.classList.add('clockFormat');
+    watch.id = 'hourToDisplay'
 
     const date = document.createElement('time');
     date.textContent = 'DD/MM/YYYY';
     date.classList.add('dateFormat');
+    date.id = 'dateToDisplay';
 
     container.appendChild(clockTitle);
     container.appendChild(watch);
@@ -30,6 +27,7 @@ function mensajeClock(containerMessage){
     const frase = document.createElement('p');
     frase.textContent = 'Hay que descansar';
     frase.classList.add('fraseFormat');
+    frase.id = 'fraseToDisplay';
 
     containerMessage.appendChild(frase);
 
@@ -59,6 +57,55 @@ function addZeroInfrontOf(elementNeedsZero){
 
 }
 
+function displayTimeDateWidget(){
+
+    const showHourTime = getCurrentDateTexts();
+
+    const hourIs = showHourTime.timeText;
+    const dateIs = showHourTime.dateText;
+    
+
+    document.getElementById('hourToDisplay').textContent = hourIs;
+    document.getElementById('dateToDisplay').textContent = dateIs;
+}
+
+function phraseToDisplay(clockMessages){
+    const now = new Date();
+    const hoursCheck = now.getHours();
+    const minutesCheck = now.getMinutes();
+    let possiblePhrase = ''
+
+
+    for (let i = 0; i < clockMessages.length; i++){
+
+        if ((clockMessages[i].startMinute) <= (hoursCheck * 60 + minutesCheck)){
+            possiblePhrase = clockMessages[i].frase;
+        
+        }
+
+    } 
+    return possiblePhrase;
+
+}
+
+function displayPhrase(){
+
+    const phraseContainer = document.getElementById('fraseToDisplay');
+    if (!phraseContainer){
+        return;
+    } 
+
+    const phrase = phraseToDisplay(clockMessages);
+    phraseContainer.textContent = phrase;
+}
+
+function updateClockContent(){
+
+    displayPhrase();
+    displayTimeDateWidget();
+
+}
+
 export function initClock(){
 
     const container = document.getElementById('clock');
@@ -72,5 +119,7 @@ export function initClock(){
         mensajeClock(containerMessage);
     }
 
-    createDate();
-};
+    updateClockContent();
+    setInterval(updateClockContent,1000)
+
+ };
