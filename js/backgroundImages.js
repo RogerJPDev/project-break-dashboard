@@ -4,6 +4,7 @@ let imagesNotUsed = backgroundImages;
 let nextImage;
 let frameOne;
 let frameTwo;
+let frontFrame = null;
 
 function selectBackgroundImage() {
    if (imagesNotUsed.length === 0) {
@@ -21,7 +22,17 @@ function preLoadImage(imageUrl) {
 }
 
 function changeBackgroundPicture() {
-   document.body.style.backgroundImage = `url(${nextImage})`;
+   const hiddenFrame = frontFrame === frameOne ? frameTwo : frameOne;
+
+   hiddenFrame.style.backgroundImage = `url(${nextImage})`;
+   hiddenFrame.classList.add('frontLayer');
+
+   if (frontFrame) {
+      frontFrame.classList.remove('frontLayer');
+   }
+
+   frontFrame = hiddenFrame;
+
    nextImage = selectBackgroundImage();
    preLoadImage(nextImage);
 }
@@ -34,8 +45,8 @@ export function initRandomImage() {
    frameTwo = document.createElement('div');
    frameTwo.classList.add('backgroundLayer');
 
-   body.appendChild(frameOne);
-   body.appendChild(frameTwo);
+   document.body.appendChild(frameOne);
+   document.body.appendChild(frameTwo);
 
    nextImage = selectBackgroundImage();
    changeBackgroundPicture();
