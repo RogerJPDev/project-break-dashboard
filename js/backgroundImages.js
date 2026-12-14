@@ -2,6 +2,8 @@ import { backgroundImages } from './data/backgroundImagesFiles.js';
 
 let imagesNotUsed = backgroundImages;
 let nextImage;
+let frameOne;
+let frameTwo;
 
 function selectBackgroundImage() {
    if (imagesNotUsed.length === 0) {
@@ -25,6 +27,16 @@ function changeBackgroundPicture() {
 }
 
 export function initRandomImage() {
+
+   frameOne = document.createElement('div');
+   frameOne.classList.add('backgroundLayer');
+
+   frameTwo = document.createElement('div');
+   frameTwo.classList.add('backgroundLayer');
+
+   body.appendChild(frameOne);
+   body.appendChild(frameTwo);
+
    nextImage = selectBackgroundImage();
    changeBackgroundPicture();
    setInterval(changeBackgroundPicture, 15000);
