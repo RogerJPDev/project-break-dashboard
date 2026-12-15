@@ -23,7 +23,7 @@ function createItemsLinkWidget(container){
 
     const linkAddress = document.createElement('input');
     linkAddress.type = 'url';
-    linkAddress.placeholder = 'Aqui va tu URL, tiene que empezar por https://';
+    linkAddress.placeholder = 'Empieza por https://';
     linkAddress.setAttribute('aria-label', 'Aqui va tu URL');
     linkAddress.required = true;
     linkAddress.classList.add('inputStyle');
