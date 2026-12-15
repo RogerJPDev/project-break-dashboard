@@ -1,10 +1,41 @@
-
 @import url('https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&family=JetBrains+Mono:ital,wght@0,100..800;1,100..800&display=swap');
 
+/* ===== Variables ===== */
 :root {
+    /* Layout */
     --widget-width: 520px;
+
+    /* Fonts */
+    --font-main: "Inter", sans-serif;
+    --font-mono: "JetBrains Mono", monospace;
+
+    /* Text */
+    --color-text: #F5F5F7;
+    --color-text-muted: #B8BCC6;
+
+    /* Accents */
+    --color-accent: #F5B942;
+    --color-blue: #3B82F6;
+    --color-blue-light: #60A5FA;
+    --color-danger: #FF6B6B;
+    --color-danger-soft: rgba(255, 107, 107, 0.15);
+
+    /* Surfaces */
+    --panel-bg: rgba(15, 18, 25, 0.3);
+    --panel-border: rgba(255, 255, 255, 0.12);
+    --panel-shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
+    --surface-soft: rgba(255, 255, 255, 0.08);
+    --surface-faint: rgba(255, 255, 255, 0.06);
+    --surface-hover: rgba(255, 255, 255, 0.16);
+    --border-soft: rgba(255, 255, 255, 0.2);
 }
 
+/* ===== Base ===== */
+body {
+    font-family: var(--font-main);
+}
+
+/* ===== Background (two layers that cross-fade) ===== */
 .backgroundLayer {
     position: fixed;
     inset: 0;
@@ -22,49 +53,78 @@
     opacity: 1;
 }
 
-.panel {
-    background-color: rgba(15, 18, 25, 0.3);
-    backdrop-filter: blur(12px);
-    border: 1px solid rgba(255, 255, 255, 0.12);
-    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
+/* ===== Shared pieces ===== */
 
-    color: #F5F5F7;
+/* Glass panel: widgets and navigation buttons */
+.panel {
+    background-color: var(--panel-bg);
+    backdrop-filter: blur(12px);
+    border: 1px solid var(--panel-border);
+    box-shadow: var(--panel-shadow);
+
+    color: var(--color-text);
     border-radius: 16px;
     padding: 1.5rem;
 }
 
-body {
-    font-family: "Inter", sans-serif;
+/* Blue buttons: password generator + links */
+.mostrarPasswordCreator .passwordCreate,
+.mostrarLinksInteres .submitButton {
+    background-color: var(--color-blue);
+    color: #FFFFFF;
+    border: none;
+    border-radius: 15px;
+    padding: 0.75rem 1.75rem;
+    font-size: 1rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background-color 0.2s;
 }
 
-.mostrarClock{
-    text-align: center;
+.mostrarPasswordCreator .passwordCreate:hover,
+.mostrarPasswordCreator .passwordCreate:focus-visible,
+.mostrarLinksInteres .submitButton:hover,
+.mostrarLinksInteres .submitButton:focus-visible {
+    background-color: var(--color-blue-light);
 }
+
+/* Monospace text: clock and generated password */
 .clockFormat,
 .dateFormat,
 .resultadoPassword {
-    font-family: "JetBrains Mono", monospace;
-}
-.clockFormat {
-    font-variant-numeric: tabular-nums;
-    display: block;
-    font-size: 3rem;
-    font-weight: bold;
-    line-height: 1.1;
-    
-}
-.mensajeClock {
-    text-align: center;
-    font-size: 1.1rem;
-    font-style: italic;
-
-}
-.dateFormat {
-    font-size: 1.5rem;
-    color: #B8BCC6;
- 
+    font-family: var(--font-mono);
 }
 
+/* ===== Layout ===== */
+
+/* Home page: 2 columns of widgets */
+.allWidgets {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, var(--widget-width)));
+    justify-content: center;
+    align-items: start;
+    gap: 2rem;
+    margin: 3rem auto;
+    padding: 1rem;
+}
+
+/* Widget pages: 1 column, centred vertically */
+.allWidgets.singleWidget {
+    grid-template-columns: minmax(0, var(--widget-width));
+    align-content: center;
+    min-height: calc(100vh - 8rem);
+}
+
+/* Small screens: 1 column (must stay after .allWidgets) */
+@media (max-width: 768px) {
+    .allWidgets {
+        grid-template-columns: minmax(0, var(--widget-width));
+        gap: 1.5rem;
+        margin: 1.5rem auto;
+    }
+}
+
+/* ===== Navigation ===== */
 .navigation {
     display: flex;
     flex-wrap: wrap;
@@ -82,40 +142,19 @@ body {
     display: grid;
     place-items: center;
 
-    color: #F5F5F7;
+    color: var(--color-text);
     transition: border-color 0.2s, color 0.2s;
 }
 
 .navigation .panel:hover,
 .navigation .panel:focus-visible {
-    border-color: #F5B942;
-    color: #F5B942;
+    border-color: var(--color-accent);
+    color: var(--color-accent);
 }
 
-.allWidgets {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, var(--widget-width)));
-    justify-content: center;
-    align-items: start;
-    gap: 2rem;
-    margin: 3rem auto;
-    padding: 1rem;
-}
+/* ===== Weather widget ===== */
 
-.allWidgets.singleWidget {
-    grid-template-columns: minmax(0, var(--widget-width));
-    align-content: center;
-    min-height: calc(100vh - 8rem);
-}
-
-@media (max-width: 768px) {
-    .allWidgets {
-        grid-template-columns: minmax(0, var(--widget-width));
-        gap: 1.5rem;
-        margin: 1.5rem auto;
-    }
-}
-
+/* Lets the hourly row scroll instead of widening the widget */
 .mostrarWeatherWidget {
     min-width: 0;
 }
@@ -142,7 +181,7 @@ body {
 }
 
 .weather-condition {
-    color: #B8BCC6;
+    color: var(--color-text-muted);
 }
 
 .weather-details {
@@ -153,9 +192,10 @@ body {
     padding: 0;
     list-style: none;
     font-size: 0.9rem;
-    color: #B8BCC6;
+    color: var(--color-text-muted);
 }
 
+/* Hourly forecast: horizontal row with a scroll bar */
 .weather-hourly {
     display: flex;
     gap: 0.75rem;
@@ -174,12 +214,12 @@ body {
     min-width: 3.5rem;
     padding: 0.5rem;
     border-radius: 10px;
-    background-color: rgba(255, 255, 255, 0.06);
+    background-color: var(--surface-faint);
 }
 
 .hourly-time {
     font-size: 0.8rem;
-    color: #B8BCC6;
+    color: var(--color-text-muted);
 }
 
 .hourly-icon {
@@ -191,6 +231,113 @@ body {
     font-size: 0.9rem;
     font-weight: 600;
 }
+
+/* ===== Clock ===== */
+.mostrarClock {
+    text-align: center;
+}
+
+.clockFormat {
+    display: block;
+    font-size: 3rem;
+    font-weight: bold;
+    line-height: 1.1;
+    font-variant-numeric: tabular-nums;
+}
+
+.dateFormat {
+    font-size: 1.5rem;
+    color: var(--color-text-muted);
+}
+
+/* Message (clock page only) */
+.mensajeClock {
+    text-align: center;
+    font-size: 1.1rem;
+    font-style: italic;
+}
+
+/* ===== Links widget ===== */
+.mostrarLinksInteres .formStyle {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0.75rem;
+    margin: 1rem 0 1.5rem;
+}
+
+.mostrarLinksInteres .inputStyle {
+    height: 44px;
+    padding: 0 0.75rem;
+    border-radius: 10px;
+    border: 1px solid var(--border-soft);
+    background-color: var(--surface-soft);
+    color: var(--color-text);
+    font-size: 1rem;
+}
+
+/* The save button stays at its natural width, centred */
+.mostrarLinksInteres .submitButton {
+    align-self: center;
+}
+
+/* Saved links: chips that wrap */
+.mostrarLinksInteres .ulStyle {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0.5rem;
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.mostrarLinksInteres .link-item {
+    display: flex;
+    align-items: center;
+    gap: 0.25rem;
+    padding: 0.25rem 0.25rem 0.25rem 0.9rem;
+    border-radius: 10px;
+    border: 1px solid var(--border-soft);
+    background-color: var(--surface-soft);
+}
+
+/* Link text: one line, long names end in "…" */
+.mostrarLinksInteres .link-button {
+    color: var(--color-text);
+    text-decoration: none;
+    max-width: 12rem;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.mostrarLinksInteres .link-button:hover,
+.mostrarLinksInteres .link-button:focus-visible {
+    color: var(--color-blue-light);
+}
+
+/* Delete button: small circle, red on hover */
+.mostrarLinksInteres .link-delete {
+    width: 28px;
+    height: 28px;
+    display: grid;
+    place-items: center;
+    border: none;
+    border-radius: 50%;
+    background-color: transparent;
+    color: var(--color-text-muted);
+    font-size: 1.1rem;
+    cursor: pointer;
+}
+
+.mostrarLinksInteres .link-delete:hover,
+.mostrarLinksInteres .link-delete:focus-visible {
+    background-color: var(--color-danger-soft);
+    color: var(--color-danger);
+}
+
+/* ===== Password generator ===== */
 .mostrarPasswordCreator {
     text-align: center;
 }
@@ -203,14 +350,13 @@ body {
     margin: 1rem 0;
 }
 
-
+/* The − / input / + row */
 .mostrarPasswordCreator .selectorContainer {
     display: flex;
     justify-content: center;
     align-items: center;
     gap: 0.75rem;
 }
-
 
 .mostrarPasswordCreator .minusButton,
 .mostrarPasswordCreator .plusButton {
@@ -219,9 +365,9 @@ body {
     display: grid;
     place-items: center;
     border-radius: 10px;
-    border: 1px solid rgba(255, 255, 255, 0.2);
-    background-color: rgba(255, 255, 255, 0.08);
-    color: #F5F5F7;
+    border: 1px solid var(--border-soft);
+    background-color: var(--surface-soft);
+    color: var(--color-text);
     font-size: 1.5rem;
     cursor: pointer;
     transition: background-color 0.2s;
@@ -229,133 +375,39 @@ body {
 
 .mostrarPasswordCreator .minusButton:hover,
 .mostrarPasswordCreator .plusButton:hover {
-    background-color: rgba(255, 255, 255, 0.16);
+    background-color: var(--surface-hover);
 }
 
-
+/* Number input (arrows hidden in Firefox with appearance) */
 .mostrarPasswordCreator .lengthOfPasswordBox {
     width: 4.5rem;
     height: 44px;
     border-radius: 10px;
-    border: 1px solid rgba(255, 255, 255, 0.2);
-    background-color: rgba(255, 255, 255, 0.08);
-    color: #F5F5F7;
+    border: 1px solid var(--border-soft);
+    background-color: var(--surface-soft);
+    color: var(--color-text);
     font-size: 1.25rem;
     text-align: center;
+    -moz-appearance: textfield;
+    appearance: textfield;
 }
 
-
+/* Hide the number input arrows in Chrome, Edge and Safari */
 .mostrarPasswordCreator .lengthOfPasswordBox::-webkit-outer-spin-button,
 .mostrarPasswordCreator .lengthOfPasswordBox::-webkit-inner-spin-button {
     -webkit-appearance: none;
     margin: 0;
 }
 
-.mostrarPasswordCreator .lengthOfPasswordBox {
-    -moz-appearance: textfield;
-    appearance: textfield;
-}
-
-
-.mostrarPasswordCreator .passwordCreate,
-.mostrarLinksInteres .submitButton {
-    background-color: #3B82F6;
-    color: #FFFFFF;
-    border: none;
-    border-radius: 15px;
-    padding: 0.75rem 1.75rem;
-    font-size: 1rem;
-    font-weight: 600;
-    cursor: pointer;
-    transition: background-color 0.2s;
-}
-
-.mostrarPasswordCreator .passwordCreate:hover,
-.mostrarPasswordCreator .passwordCreate:focus-visible,
-.mostrarLinksInteres .submitButton:hover,
-.mostrarLinksInteres .submitButton:focus-visible {
-    background-color: #60A5FA;
-}
-
-
 .mostrarPasswordCreator .passwordGenerado {
-    color: #B8BCC6;
+    color: var(--color-text-muted);
     margin-top: 0.5rem;
 }
 
+/* Generated password: wraps instead of overflowing */
 .mostrarPasswordCreator .resultadoPassword {
     display: block;
     font-size: 1.25rem;
     word-break: break-all;
     margin-top: 0.25rem;
-}
-.mostrarLinksInteres .inputStyle {
-    height: 44px;
-    padding: 0 0.75rem;
-    border-radius: 10px;
-    border: 1px solid rgba(255, 255, 255, 0.2);
-    background-color: rgba(255, 255, 255, 0.08);
-    color: #F5F5F7;
-    font-size: 1rem;
-}
-.mostrarLinksInteres .formStyle {
-    display: flex;
-    flex-direction: column;
-    align-items: stretch;
-    gap: 0.75rem;
-    margin: 1rem 0 1.5rem;
-}
-.mostrarLinksInteres .submitButton {
-    align-self: center;
-}
-.mostrarLinksInteres .ulStyle {
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: center;
-    gap: 0.5rem;
-    list-style: none;
-    padding: 0;
-    margin: 0;
-}
-.mostrarLinksInteres .link-item {
-    display: flex;
-    align-items: center;
-    gap: 0.25rem;
-    padding: 0.25rem 0.25rem 0.25rem 0.9rem;
-    border-radius: 10px;
-    border: 1px solid rgba(255, 255, 255, 0.2);
-    background-color: rgba(255, 255, 255, 0.08);
-}
-.mostrarLinksInteres .link-button {
-    color: #F5F5F7;
-    text-decoration: none;
-    color: #F5F5F7;
-    text-decoration: none;
-    max-width: 12rem;
-    overflow: hidden;
-    text-overflow: ellipsis;
-    white-space: nowrap;
-}
-
-.mostrarLinksInteres .link-button:hover,
-.mostrarLinksInteres .link-button:focus-visible {
-    color: #60A5FA;
-}
-.mostrarLinksInteres .link-delete {
-    width: 28px;
-    height: 28px;
-    display: grid;
-    place-items: center;
-    border: none;
-    border-radius: 50%;
-    background-color: transparent;
-    color: #B8BCC6;
-    font-size: 1.1rem;
-    cursor: pointer;
-}
-
-.mostrarLinksInteres .link-delete:hover,
-.mostrarLinksInteres .link-delete:focus-visible {
-    background-color: rgba(255, 107, 107, 0.15);
-    color: #FF6B6B;
 }
