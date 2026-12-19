@@ -112,7 +112,7 @@ function buildWidget(container) {
   const info = document.createElement('div');
   info.classList.add('weather-info');
 
-  const city = document.createElement('h3');
+  const city = document.createElement('h2');
   city.id = 'weather-city';
   city.classList.add('weather-city');
   city.textContent = 'Cargando…';

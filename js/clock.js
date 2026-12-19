@@ -2,7 +2,7 @@ import { clockMessages } from './data/frasesForClock.js'
 
 
 function createClockWidget(container){
-    const clockTitle = document.createElement('h3');
+    const clockTitle = document.createElement('h2');
     clockTitle.textContent = 'La hora actual es:';
     clockTitle.classList.add('clockTitulo');
 
