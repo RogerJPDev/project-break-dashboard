@@ -427,6 +427,20 @@ body {
     margin-top: auto;
 }
 
+.page-footer a {
+    color: inherit;
+    text-decoration: underline;
+    text-decoration-color: rgba(255, 255, 255, 0.3);
+    text-underline-offset: 3px;
+    transition: color 0.2s, text-decoration-color 0.2s;
+}
+
+.page-footer a:hover,
+.page-footer a:focus-visible {
+    color: var(--color-accent);
+    text-decoration-color: var(--color-accent);
+}
+
 /* ===== Utilities ===== */
 /* Hidden on screen, still read by screen readers ("visually hidden CSS" or "sr-only")*/
 .visually-hidden {
