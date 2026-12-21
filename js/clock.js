@@ -22,14 +22,14 @@ function createClockWidget(container){
 
 }
 
-function mensajeClock(containerMessage){
+function createClockMessage(containerMessage){
 
-    const frase = document.createElement('p');
-    frase.textContent = 'Hay que descansar';
-    frase.classList.add('fraseFormat');
-    frase.id = 'fraseToDisplay';
+    const message = document.createElement('p');
+    message.textContent = 'Hay que descansar';
+    message.classList.add('fraseFormat');
+    message.id = 'fraseToDisplay';
 
-    containerMessage.appendChild(frase);
+    containerMessage.appendChild(message);
 
 }
 
@@ -79,7 +79,7 @@ function phraseToDisplay(clockMessages){
     for (let i = 0; i < clockMessages.length; i++){
 
         if ((clockMessages[i].startMinute) <= (hoursCheck * 60 + minutesCheck)){
-            possiblePhrase = clockMessages[i].frase;
+            possiblePhrase = clockMessages[i].message;
         
         }
 
@@ -116,7 +116,7 @@ export function initClock(){
     createClockWidget(container);
 
     if (containerMessage){
-        mensajeClock(containerMessage);
+        createClockMessage(containerMessage);
     }
 
     updateClockContent();

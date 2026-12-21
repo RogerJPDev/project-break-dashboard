@@ -22,9 +22,9 @@ function getCoordinates() {
 }
 
 async function getCity(lat, lon){
-    const map = `https://nominatim.openstreetmap.org/reverse?lat=${lat}&lon=${lon}&format=jsonv2&zoom=14&accept-language=es`;
+    const nominatimUrl = `https://nominatim.openstreetmap.org/reverse?lat=${lat}&lon=${lon}&format=jsonv2&zoom=14&accept-language=es`;
 
-    const response = await fetch(map);
+    const response = await fetch(nominatimUrl);
     if(!response.ok) throw new Error(`Error http: ${response.status}`);
     const data = await response.json();
     const address = data.address;
