@@ -8,7 +8,7 @@ const minNumCharacters = 12
 
 function createPasswordWidget(container){
 
-    const passwordTitle = document.createElement('h3');
+    const passwordTitle = document.createElement('h2');
     passwordTitle.textContent = 'Crea tu contraseña';
     passwordTitle.classList.add('tituloPassword');
 

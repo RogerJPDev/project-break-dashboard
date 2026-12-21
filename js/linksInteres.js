@@ -7,7 +7,7 @@ let arrayLinks = JSON.parse(savedLinks) || [];
 
 function createItemsLinkWidget(container){
 
-    const linkTitle = document.createElement('h3');
+    const linkTitle = document.createElement('h2');
     linkTitle.textContent = 'Añade tus links aquí:';
     linkTitle.classList.add('tituloContainer');
 
