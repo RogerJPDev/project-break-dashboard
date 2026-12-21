@@ -1,4 +1,8 @@
 const API_KEY = '387897b9848e4aeca52193335262611';
+const FALLBACK_CITY = {
+    query: 'Barcelona',
+    name: 'Barcelona, España',
+}
 
 function getCoordinates() {
     return new Promise((resolve, reject)=>{
@@ -159,7 +163,16 @@ export async function initWeather() {
     const data = await getWeather(place.query);
     createWeather(data, place.name);
   } catch (error) {
-    document.getElementById('weather-city').textContent = 'Tiempo no disponible';
-    document.getElementById('weather-status').textContent = error.message;
+    console.error(error);
+
+    try {
+      const fallbackData = await getWeather(FALLBACK_CITY.query);
+      createWeather(fallbackData, FALLBACK_CITY.name);
+    } catch (fallbackError) {
+      console.error(fallbackError);
+      document.getElementById('weather-city').textContent = 'Tiempo no disponible';
+      document.getElementById('weather-status').textContent = fallbackError.message;
+    }
   }
 }
+
