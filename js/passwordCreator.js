@@ -3,8 +3,8 @@ const lowerCaseCharacters = "abcdefghijklmnopqrstuvwxyz";
 const numberCharacters = "0123456789";
 const specialCharacters = "!@#$%^&*()-_=+";
 const combinedCharacters = `${upperCaseCharacters}${lowerCaseCharacters}${numberCharacters}${specialCharacters}`;
-const numMaxCharacters = 50;
-const minNumCharacters = 12
+const MAX_LENGTH = 50;
+const MIN_LENGTH = 12;
 
 function createPasswordWidget(container){
 
@@ -32,9 +32,9 @@ function createPasswordWidget(container){
 
     const numberPasswordLengthInput = document.createElement('input');
     numberPasswordLengthInput.type = 'number';
-    numberPasswordLengthInput.min = 12;
-    numberPasswordLengthInput.max = 50;
-    numberPasswordLengthInput.value = 12;
+    numberPasswordLengthInput.min = MIN_LENGTH;
+    numberPasswordLengthInput.max = MAX_LENGTH;
+    numberPasswordLengthInput.value = MIN_LENGTH;
     numberPasswordLengthInput.setAttribute('aria-label', 'Numero de caracteres de tu password');
     numberPasswordLengthInput.required = true;
     numberPasswordLengthInput.classList.add('lengthOfPasswordBox');
@@ -79,7 +79,7 @@ function createPasswordWidget(container){
         const currentLength = Number(numberPasswordLengthInput.value);
         const newLength = currentLength + 1;
 
-        const safeLength = Math.max(minNumCharacters, Math.min(newLength, numMaxCharacters));
+        const safeLength = Math.max(MIN_LENGTH, Math.min(newLength, MAX_LENGTH));
 
         numberPasswordLengthInput.value = safeLength;
     });
@@ -89,7 +89,7 @@ function createPasswordWidget(container){
         const currentLength = Number(numberPasswordLengthInput.value);
         const newLength = currentLength - 1;
 
-        const safeLength = Math.max(minNumCharacters, Math.min(newLength, numMaxCharacters));
+        const safeLength = Math.max(MIN_LENGTH, Math.min(newLength, MAX_LENGTH));
 
         numberPasswordLengthInput.value = safeLength;
 
