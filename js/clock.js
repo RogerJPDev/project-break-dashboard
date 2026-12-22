@@ -4,16 +4,16 @@ import { clockMessages } from './data/frasesForClock.js'
 function createClockWidget(container){
     const clockTitle = document.createElement('h2');
     clockTitle.textContent = 'La hora actual es:';
-    clockTitle.classList.add('clockTitulo');
+    clockTitle.classList.add('clockTclock-title');
 
     const watch = document.createElement('time');
     watch.textContent = 'HH:MM:SS';
-    watch.classList.add('clockFormat');
+    watch.classList.add('clock-time');
     watch.id = 'hourToDisplay'
 
     const date = document.createElement('time');
     date.textContent = 'DD/MM/YYYY';
-    date.classList.add('dateFormat');
+    date.classList.add('clock-date');
     date.id = 'dateToDisplay';
 
     container.appendChild(clockTitle);
@@ -26,7 +26,7 @@ function createClockMessage(containerMessage){
 
     const message = document.createElement('p');
     message.textContent = 'Hay que descansar';
-    message.classList.add('fraseFormat');
+    message.classList.add('clock-message-text');
     message.id = 'fraseToDisplay';
 
     containerMessage.appendChild(message);
@@ -109,7 +109,7 @@ function updateClockContent(){
 export function initClock(){
 
     const container = document.getElementById('clock');
-    const containerMessage = document.getElementById('mensajeClock');
+    const containerMessage = document.getElementById('clock-message');
     if (!container){
         return
     }

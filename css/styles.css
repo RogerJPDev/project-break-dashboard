@@ -93,8 +93,8 @@ body {
 }
 
 /* Monospace text: clock and generated password */
-.clockFormat,
-.dateFormat,
+.clock-time,
+.clock-date,
 .resultadoPassword {
     font-family: var(--font-mono);
 }
@@ -237,11 +237,11 @@ body {
 }
 
 /* ===== Clock ===== */
-.mostrarClock {
+.clock-widget {
     text-align: center;
 }
 
-.clockFormat {
+.clock-time {
     display: block;
     font-size: 3rem;
     font-weight: bold;
@@ -255,7 +255,7 @@ body {
 }
 
 /* Message (clock page only) */
-.mensajeClock {
+.clock-message {
     text-align: center;
     font-size: 1.1rem;
     font-style: italic;
