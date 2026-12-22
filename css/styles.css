@@ -39,7 +39,7 @@ body {
 }
 
 /* ===== Background (two layers that cross-fade) ===== */
-.backgroundLayer {
+.background-layer {
     position: fixed;
     inset: 0;
     z-index: -1;
@@ -52,7 +52,7 @@ body {
     transition: opacity 1s ease-in-out;
 }
 
-.frontLayer {
+.front-layer {
     opacity: 1;
 }
 
@@ -102,7 +102,7 @@ body {
 /* ===== Layout ===== */
 
 /* Home page: 2 columns of widgets */
-.allWidgets {
+.widgets-grid {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, var(--widget-width)));
     justify-content: center;
@@ -113,15 +113,15 @@ body {
 }
 
 /* Widget pages: 1 column, centred vertically */
-.allWidgets.singleWidget {
+.widgets-grid.single-widget {
     grid-template-columns: minmax(0, var(--widget-width));
     align-content: center;
     flex: 1;
 }
 
-/* Small screens: 1 column (must stay after .allWidgets) */
+/* Small screens: 1 column (must stay after .widgets-grid) */
 @media (max-width: 768px) {
-    .allWidgets {
+    .widgets-grid {
         grid-template-columns: minmax(0, var(--widget-width));
         gap: 1.5rem;
         margin: 1.5rem auto;

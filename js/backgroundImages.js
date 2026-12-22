@@ -25,10 +25,10 @@ function changeBackgroundPicture() {
    const hiddenFrame = frontFrame === frameOne ? frameTwo : frameOne;
 
    hiddenFrame.style.backgroundImage = `url(${nextImage})`;
-   hiddenFrame.classList.add('frontLayer');
+   hiddenFrame.classList.add('front-layer');
 
    if (frontFrame) {
-      frontFrame.classList.remove('frontLayer');
+      frontFrame.classList.remove('front-layer');
    }
 
    frontFrame = hiddenFrame;
@@ -40,10 +40,10 @@ function changeBackgroundPicture() {
 export function initRandomImage() {
 
    frameOne = document.createElement('div');
-   frameOne.classList.add('backgroundLayer');
+   frameOne.classList.add('background-layer');
 
    frameTwo = document.createElement('div');
-   frameTwo.classList.add('backgroundLayer');
+   frameTwo.classList.add('background-layer');
 
    document.body.appendChild(frameOne);
    document.body.appendChild(frameTwo);
