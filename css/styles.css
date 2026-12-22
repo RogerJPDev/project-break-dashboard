@@ -70,9 +70,9 @@ body {
     padding: 1.5rem;
 }
 
-/* Blue buttons: password generator + links */
+/* Blue buttons: password generator + links (natural width, centred) */
 .mostrarPasswordCreator .passwordCreate,
-.mostrarLinksInteres .submitButton {
+.links-widget .links-submit {
     align-self: center;
     background-color: var(--color-blue);
     color: #FFFFFF;
@@ -87,8 +87,8 @@ body {
 
 .mostrarPasswordCreator .passwordCreate:hover,
 .mostrarPasswordCreator .passwordCreate:focus-visible,
-.mostrarLinksInteres .submitButton:hover,
-.mostrarLinksInteres .submitButton:focus-visible {
+.links-widget .links-submit:hover,
+.links-widget .links-submit:focus-visible {
     background-color: var(--color-blue-light);
 }
 
@@ -262,7 +262,7 @@ body {
 }
 
 /* ===== Links widget ===== */
-.mostrarLinksInteres .formStyle {
+.links-widget .links-form {
     display: flex;
     flex-direction: column;
     align-items: stretch;
@@ -270,7 +270,7 @@ body {
     margin: 1rem 0 1.5rem;
 }
 
-.mostrarLinksInteres .inputStyle {
+.links-widget .links-input {
     height: 44px;
     padding: 0 0.75rem;
     border-radius: 10px;
@@ -281,7 +281,7 @@ body {
 }
 
 /* Saved links: chips that wrap */
-.mostrarLinksInteres .ulStyle {
+.links-widget .links-list {
     display: flex;
     flex-wrap: wrap;
     justify-content: center;
@@ -291,7 +291,7 @@ body {
     margin: 0;
 }
 
-.mostrarLinksInteres .link-item {
+.links-widget .link-item {
     display: flex;
     align-items: center;
     gap: 0.25rem;
@@ -302,7 +302,7 @@ body {
 }
 
 /* Link text: one line, long names end in "…" */
-.mostrarLinksInteres .link-button {
+.links-widget .link-button {
     color: var(--color-text);
     text-decoration: none;
     max-width: 12rem;
@@ -311,13 +311,13 @@ body {
     white-space: nowrap;
 }
 
-.mostrarLinksInteres .link-button:hover,
-.mostrarLinksInteres .link-button:focus-visible {
+.links-widget .link-button:hover,
+.links-widget .link-button:focus-visible {
     color: var(--color-blue-light);
 }
 
 /* Delete button: small circle, red on hover */
-.mostrarLinksInteres .link-delete {
+.links-widget .link-delete {
     width: 28px;
     height: 28px;
     display: grid;
@@ -330,8 +330,8 @@ body {
     cursor: pointer;
 }
 
-.mostrarLinksInteres .link-delete:hover,
-.mostrarLinksInteres .link-delete:focus-visible {
+.links-widget .link-delete:hover,
+.links-widget .link-delete:focus-visible {
     background-color: var(--color-danger-soft);
     color: var(--color-danger);
 }

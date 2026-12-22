@@ -2,40 +2,36 @@ const STORAGE_KEY = 'dashboard-links';
 const savedLinks = localStorage.getItem(STORAGE_KEY);
 let arrayLinks = JSON.parse(savedLinks) || [];
 
-
-
-
 function createItemsLinkWidget(container){
 
     const linkTitle = document.createElement('h2');
     linkTitle.textContent = 'Añade tus links aquí:';
-    linkTitle.classList.add('tituloContainer');
+    linkTitle.classList.add('links-title');
 
     const linkForm = document.createElement('form');
-    linkForm.classList.add('formStyle');
+    linkForm.classList.add('links-form');
 
     const linkName  = document.createElement('input');
     linkName.type = 'text';
     linkName.placeholder = 'Dale nombre a tu link';
     linkName.setAttribute('aria-label', 'Dale nombre a tu link');
     linkName.required = true;
-    linkName.classList.add('inputStyle');
+    linkName.classList.add('links-input');
 
     const linkAddress = document.createElement('input');
     linkAddress.type = 'url';
     linkAddress.placeholder = 'Empieza por https://';
     linkAddress.setAttribute('aria-label', 'Aqui va tu URL');
     linkAddress.required = true;
-    linkAddress.classList.add('inputStyle');
-
+    linkAddress.classList.add('links-input');
 
     const submitButton = document.createElement('button');
     submitButton.type = 'submit';
     submitButton.textContent = 'Guardar Enlace';
-    submitButton.classList.add('submitButton');
+    submitButton.classList.add('links-submit');
 
     const listOfLinks = document.createElement('ul');
-    listOfLinks.classList.add('ulStyle');
+    listOfLinks.classList.add('links-list');
 
     linkForm.appendChild(linkName);
     linkForm.appendChild(linkAddress);
