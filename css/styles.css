@@ -73,6 +73,7 @@ body {
 /* Blue buttons: password generator + links */
 .mostrarPasswordCreator .passwordCreate,
 .mostrarLinksInteres .submitButton {
+    align-self: center;
     background-color: var(--color-blue);
     color: #FFFFFF;
     border: none;
@@ -279,11 +280,6 @@ body {
     font-size: 1rem;
 }
 
-/* The save button stays at its natural width, centred */
-.mostrarLinksInteres .submitButton {
-    align-self: center;
-}
-
 /* Saved links: chips that wrap */
 .mostrarLinksInteres .ulStyle {
     display: flex;
@@ -403,7 +399,6 @@ body {
 }
 
 .mostrarPasswordCreator .passwordGenerado {
-    color: var(--color-text-muted);
     margin-top: 0.5rem;
 }
 
