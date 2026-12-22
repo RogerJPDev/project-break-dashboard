@@ -159,7 +159,7 @@ body {
 /* ===== Weather widget ===== */
 
 /* Lets the hourly row scroll instead of widening the widget */
-.mostrarWeatherWidget {
+.weather-widget {
     min-width: 0;
 }
 
