@@ -10,25 +10,25 @@ function createPasswordWidget(container){
 
     const passwordTitle = document.createElement('h2');
     passwordTitle.textContent = 'Crea tu contraseña';
-    passwordTitle.classList.add('tituloPassword');
+    passwordTitle.classList.add('password-title');
 
     const passwordForm = document.createElement('form');
-    passwordForm.classList.add('passwordFormulario');
+    passwordForm.classList.add('password-form');
 
     const passwordLengthSelectorContainer = document.createElement('div');
-    passwordLengthSelectorContainer.classList.add('selectorContainer');
+    passwordLengthSelectorContainer.classList.add('length-selector');
 
     const lessPasswordLengthButton = document.createElement('button');
     lessPasswordLengthButton.textContent = '-';
     lessPasswordLengthButton.type = 'button';
     lessPasswordLengthButton.setAttribute('aria-label', 'password mas corto');
-    lessPasswordLengthButton.classList.add('minusButton');
+    lessPasswordLengthButton.classList.add('length-minus');
 
     const morePasswordLengthButton = document.createElement('button');
     morePasswordLengthButton.textContent = '+';
     morePasswordLengthButton.type = 'button';
     morePasswordLengthButton.setAttribute('aria-label', 'password mas largo');
-    morePasswordLengthButton.classList.add('plusButton');
+    morePasswordLengthButton.classList.add('length-plus');
 
     const numberPasswordLengthInput = document.createElement('input');
     numberPasswordLengthInput.type = 'number';
@@ -37,20 +37,20 @@ function createPasswordWidget(container){
     numberPasswordLengthInput.value = MIN_LENGTH;
     numberPasswordLengthInput.setAttribute('aria-label', 'Numero de caracteres de tu password');
     numberPasswordLengthInput.required = true;
-    numberPasswordLengthInput.classList.add('lengthOfPasswordBox');
+    numberPasswordLengthInput.classList.add('length-input');
 
     const generatePasswordButton = document.createElement('button');
     generatePasswordButton.textContent = 'Genera el password';
     generatePasswordButton.type = 'submit';
-    generatePasswordButton.classList.add('passwordCreate');
+    generatePasswordButton.classList.add('password-submit');
 
     const passwordLabel = document.createElement('p');
     passwordLabel.textContent = 'Tu password es:'
-    passwordLabel.classList.add('passwordGenerado');
+    passwordLabel.classList.add('password-label');
 
     const passwordOutput = document.createElement('output');
     passwordOutput.textContent = '';
-    passwordOutput.classList.add('resultadoPassword');
+    passwordOutput.classList.add('password-output');
 
     passwordLengthSelectorContainer.appendChild(lessPasswordLengthButton);
     passwordLengthSelectorContainer.appendChild(numberPasswordLengthInput);
