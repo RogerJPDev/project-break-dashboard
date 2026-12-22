@@ -403,7 +403,6 @@ body {
 }
 
 .mostrarPasswordCreator .passwordGenerado {
-    color: var(--color-text-muted);
     margin-top: 0.5rem;
 }
 
